@@ -1,0 +1,180 @@
+- generic [ref=f2e1]:
+  - generic [ref=f2e3]:
+    - navigation [ref=f2e7]:
+      - generic [ref=f2e8]:
+        - link "Shady Meadows B&B" [ref=f2e9] [cursor=pointer]:
+          - /url: /
+        - button [ref=f2e11] [cursor=pointer]
+    - generic [ref=f2e16]:
+      - heading "Welcome to Shady Meadows B&B" [level=1] [ref=f2e17]
+      - paragraph [ref=f2e18]: Welcome to Shady Meadows, a delightful Bed & Breakfast nestled in the hills on Newingtonfordburyshire. A place so beautiful you will never want to leave. All our rooms have comfortable beds and we provide breakfast from the locally sourced supermarket. It is a delightful place.
+      - link "Book Now" [ref=f2e19] [cursor=pointer]:
+        - /url: "#booking"
+    - generic [ref=f2e20]:
+      - generic [ref=f2e24]:
+        - heading "Check Availability & Book Your Stay" [level=3] [ref=f2e25]
+        - generic [ref=f2e27]:
+          - generic [ref=f2e28]:
+            - generic [ref=f2e29]: Check In
+            - textbox [ref=f2e32]: 05/12/2026
+          - generic [ref=f2e33]:
+            - generic [ref=f2e34]: Check Out
+            - textbox [ref=f2e37]: 06/12/2026
+          - button "Check Availability" [active] [ref=f2e40] [cursor=pointer]
+      - generic [ref=f2e43]:
+        - generic [ref=f2e44]:
+          - heading "Our Rooms" [level=2] [ref=f2e45]
+          - paragraph [ref=f2e46]: Comfortable beds and delightful breakfast from locally sourced ingredients
+        - generic [ref=f2e47]:
+          - generic [ref=f2e49]:
+            - img "Single Room" [ref=f2e51]
+            - generic [ref=f2e52]:
+              - heading "Double" [level=5] [ref=f2e53]
+              - paragraph [ref=f2e54]: Vestibulum sollicitudin, lectus ac mollis consequat, lorem orci ultrices tellus, eleifend euismod tortor dui egestas erat. Phasellus et ipsum nisl.
+              - generic [ref=f2e56]:
+                - generic [ref=f2e57]:
+                  - generic [ref=f2e58]: 
+                  - text: TV
+                - generic [ref=f2e59]:
+                  - generic [ref=f2e60]: 
+                  - text: Radio
+                - generic [ref=f2e61]:
+                  - generic [ref=f2e62]: 
+                  - text: Safe
+            - generic [ref=f2e63]:
+              - generic [ref=f2e64]: £150 per night
+              - link "Book now" [ref=f2e65] [cursor=pointer]:
+                - /url: /reservation/2?checkin=2026-12-05&checkout=2026-12-06
+          - generic [ref=f2e67]:
+            - img "Single Room" [ref=f2e69]
+            - generic [ref=f2e70]:
+              - heading "Single" [level=5] [ref=f2e71]
+              - paragraph [ref=f2e72]: Please enter a description for this room
+              - generic [ref=f2e74]:
+                - generic [ref=f2e75]:
+                  - generic [ref=f2e76]: 
+                  - text: WiFi
+                - generic [ref=f2e77]:
+                  - generic [ref=f2e78]: 
+                  - text: TV
+                - generic [ref=f2e79]:
+                  - generic [ref=f2e80]: 
+                  - text: Safe
+            - generic [ref=f2e81]:
+              - generic [ref=f2e82]: £120 per night
+              - link "Book now" [ref=f2e83] [cursor=pointer]:
+                - /url: /reservation/4?checkin=2026-12-05&checkout=2026-12-06
+    - generic [ref=f2e85]:
+      - generic [ref=f2e86]:
+        - heading "Our Location" [level=2] [ref=f2e87]
+        - paragraph [ref=f2e88]: Find us in the beautiful Newingtonfordburyshire countryside
+      - generic [ref=f2e89]:
+        - generic [ref=f2e93]:
+          - generic [ref=f2e96]:
+            - generic:
+              - img:
+                - generic [ref=f2e97] [cursor=pointer]
+          - generic [ref=f2e100]:
+            - generic [ref=f2e101]:
+              - link "Pigeon" [ref=f2e102] [cursor=pointer]:
+                - /url: https://pigeon-maps.js.org/
+              - text: "|"
+            - generic [ref=f2e103]:
+              - text: ©
+              - link "OpenStreetMap" [ref=f2e104] [cursor=pointer]:
+                - /url: https://www.openstreetmap.org/copyright
+              - text: contributors
+        - generic [ref=f2e107]:
+          - heading "Contact Information" [level=3] [ref=f2e108]
+          - generic [ref=f2e109]:
+            - generic [ref=f2e110]: 
+            - generic [ref=f2e112]:
+              - heading "Address" [level=5] [ref=f2e113]
+              - paragraph [ref=f2e114]: Shady Meadows B&B, Shadows valley, Newingtonfordburyshire, Dilbery, N1 1AA
+          - generic [ref=f2e115]:
+            - generic [ref=f2e116]: 
+            - generic [ref=f2e118]:
+              - heading "Phone" [level=5] [ref=f2e119]
+              - paragraph [ref=f2e120]: "012345678901"
+          - generic [ref=f2e121]:
+            - generic [ref=f2e122]: 
+            - generic [ref=f2e124]:
+              - heading "Email" [level=5] [ref=f2e125]
+              - paragraph [ref=f2e126]: fake@fakeemail.com
+          - separator [ref=f2e127]
+          - heading "Getting Here" [level=4] [ref=f2e128]
+          - paragraph [ref=f2e129]: Welcome to Shady Meadows, a delightful Bed & Breakfast nestled in the hills on Newingtonfordburyshire. A place so beautiful you will never want to leave. All our rooms have comfortable beds and we provide breakfast from the locally sourced supermarket. It is a delightful place.
+    - generic [ref=f2e135]:
+      - heading "Send Us a Message" [level=3] [ref=f2e136]
+      - generic [ref=f2e137]:
+        - generic [ref=f2e138]:
+          - generic [ref=f2e139]: Name
+          - textbox "Name" [ref=f2e140]
+        - generic [ref=f2e141]:
+          - generic [ref=f2e142]: Email
+          - textbox "Email" [ref=f2e143]
+        - generic [ref=f2e144]:
+          - generic [ref=f2e145]: Phone
+          - textbox "Phone" [ref=f2e146]
+        - generic [ref=f2e147]:
+          - generic [ref=f2e148]: Subject
+          - textbox "Subject" [ref=f2e149]
+        - generic [ref=f2e150]:
+          - generic [ref=f2e151]: Message
+          - textbox [ref=f2e152]
+        - button "Submit" [ref=f2e154] [cursor=pointer]
+    - contentinfo [ref=f2e155]:
+      - generic [ref=f2e156]:
+        - generic [ref=f2e157]:
+          - generic [ref=f2e158]:
+            - heading "Shady Meadows B&B" [level=5] [ref=f2e159]
+            - paragraph [ref=f2e160]: Welcome to Shady Meadows, a delightful Bed & Breakfast nestled in the hills on Newingtonfordburyshire. A place so beautiful you will never want to leave. All our rooms have comfortable beds and we provide breakfast from the locally sourced supermarket. It is a delightful place.
+            - generic [ref=f2e161]:
+              - link "" [ref=f2e162] [cursor=pointer]:
+                - /url: "#"
+              - link "" [ref=f2e164] [cursor=pointer]:
+                - /url: "#"
+              - link "" [ref=f2e166] [cursor=pointer]:
+                - /url: "#"
+          - generic [ref=f2e168]:
+            - heading "Contact Us" [level=5] [ref=f2e169]
+            - list [ref=f2e170]:
+              - listitem [ref=f2e171]:
+                - generic [ref=f2e172]: 
+                - text: Shady Meadows B&B, Shadows valley, Newingtonfordburyshire, Dilbery, N1 1AA
+              - listitem [ref=f2e173]:
+                - generic [ref=f2e174]: 
+                - text: "012345678901"
+              - listitem [ref=f2e175]:
+                - generic [ref=f2e176]: 
+                - text: fake@fakeemail.com
+          - generic [ref=f2e177]:
+            - heading "Quick Links" [level=5] [ref=f2e178]
+            - list [ref=f2e179]:
+              - listitem [ref=f2e180]:
+                - link "Home" [ref=f2e181] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=f2e182]:
+                - link "Rooms" [ref=f2e183] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=f2e184]:
+                - link "Booking" [ref=f2e185] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=f2e186]:
+                - link "Contact" [ref=f2e187] [cursor=pointer]:
+                  - /url: "#"
+        - separator [ref=f2e188]
+        - generic [ref=f2e190]:
+          - text: restful-booker-platform v2.2 Created by
+          - link "Mark Winteringham" [ref=f2e191] [cursor=pointer]:
+            - /url: http://www.mwtestconsultancy.co.uk
+          - text: "- © 2019-26"
+          - link "Cookie-Policy" [ref=f2e192] [cursor=pointer]:
+            - /url: /cookie
+          - text: "-"
+          - link "Privacy-Policy" [ref=f2e193] [cursor=pointer]:
+            - /url: /privacy
+          - text: "-"
+          - link "Admin panel" [ref=f2e194] [cursor=pointer]:
+            - /url: /admin
+  - alert [ref=f2e6]

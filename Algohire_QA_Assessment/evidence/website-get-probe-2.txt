@@ -1,0 +1,15 @@
+=== GET /ui-api/report/room/1
+[{"end":"2026-02-05","start":"2026-02-01","title":"Unavailable"},{"end":"2026-12-26","start":"2026-12-24","title":"Unavailable"},{"end":"2026-12-06","start":"2026-12-05","title":"Unavailable"}]
+[HTTP 200 0.590339s application/json]
+=== GET /ui-api/report/room/2
+[{"end":"2026-02-04","start":"2026-02-02","title":"Unavailable"},{"end":"2027-03-16","start":"2027-03-15","title":"Unavailable"},{"end":"2027-03-21","start":"2027-03-20","title":"Unavailable"}]
+[HTTP 200 0.574362s application/json]
+=== GET /ui-api/report/room/3
+[{"end":"2026-03-05","start":"2026-03-01","title":"Unavailable"},{"end":"2026-12-06","start":"2026-12-05","title":"Unavailable"}]
+[HTTP 200 0.560969s application/json]
+=== GET /ui-api/report/room/999999
+[]
+[HTTP 200 0.522271s application/json]
+=== GET /ui-api/room/1
+{"accessible":true,"description":"Aenean porttitor mauris sit amet lacinia molestie. In posuere accumsan aliquet. Maecenas sit amet nisl massa. Interdum et malesuada fames ac ante.","features":["TV","WiFi","Safe"],"image":"/images/room1.jpg","roomName":"101","roomPrice":100,"roomid":1,"type":"Single"}
+[HTTP 200 0.522285s application/json]

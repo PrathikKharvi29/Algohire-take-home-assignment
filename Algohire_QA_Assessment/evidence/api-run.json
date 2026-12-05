@@ -1,0 +1,770 @@
+{
+ "run_at_utc": "2026-12-05T11:15:12.561886+00:00",
+ "base": "https://restful-booker.herokuapp.com",
+ "calls": 53,
+ "log": [
+  {
+   "id": "AU-01",
+   "note": "valid credentials",
+   "method": "POST",
+   "path": "/auth",
+   "request_headers": {
+    "Content-Type": "application/json"
+   },
+   "request_body": "{\"username\": \"admin\", \"password\": \"password123\"}",
+   "status": 200,
+   "ms": 935,
+   "content_type": "application/json; charset=utf-8",
+   "response_body": "{\"token\":\"<TOKEN>\"}"
+  },
+  {
+   "id": "AU-02",
+   "note": "wrong password",
+   "method": "POST",
+   "path": "/auth",
+   "request_headers": {
+    "Content-Type": "application/json"
+   },
+   "request_body": "{\"username\": \"admin\", \"password\": \"wrong-password\"}",
+   "status": 200,
+   "ms": 898,
+   "content_type": "application/json; charset=utf-8",
+   "response_body": "{\"reason\":\"Bad credentials\"}"
+  },
+  {
+   "id": "AU-03",
+   "note": "unknown user",
+   "method": "POST",
+   "path": "/auth",
+   "request_headers": {
+    "Content-Type": "application/json"
+   },
+   "request_body": "{\"username\": \"nobody-qa\", \"password\": \"x\"}",
+   "status": 200,
+   "ms": 798,
+   "content_type": "application/json; charset=utf-8",
+   "response_body": "{\"reason\":\"Bad credentials\"}"
+  },
+  {
+   "id": "AU-04",
+   "note": "empty JSON object",
+   "method": "POST",
+   "path": "/auth",
+   "request_headers": {
+    "Content-Type": "application/json"
+   },
+   "request_body": "{}",
+   "status": 200,
+   "ms": 741,
+   "content_type": "application/json; charset=utf-8",
+   "response_body": "{\"reason\":\"Bad credentials\"}"
+  },
+  {
+   "id": "AU-05",
+   "note": "no body",
+   "method": "POST",
+   "path": "/auth",
+   "request_headers": {
+    "Content-Type": "application/json"
+   },
+   "request_body": null,
+   "status": 200,
+   "ms": 644,
+   "content_type": "application/json; charset=utf-8",
+   "response_body": "{\"reason\":\"Bad credentials\"}"
+  },
+  {
+   "id": "AU-06",
+   "note": "malformed JSON",
+   "method": "POST",
+   "path": "/auth",
+   "request_headers": {
+    "Content-Type": "application/json"
+   },
+   "request_body": "{not json",
+   "status": 400,
+   "ms": 718,
+   "content_type": "text/plain; charset=utf-8",
+   "response_body": "Bad Request"
+  },
+  {
+   "id": "AU-07",
+   "note": "username case variation",
+   "method": "POST",
+   "path": "/auth",
+   "request_headers": {
+    "Content-Type": "application/json"
+   },
+   "request_body": "{\"username\": \"ADMIN\", \"password\": \"password123\"}",
+   "status": 200,
+   "ms": 754,
+   "content_type": "application/json; charset=utf-8",
+   "response_body": "{\"reason\":\"Bad credentials\"}"
+  },
+  {
+   "id": "AU-08",
+   "note": "password trailing space",
+   "method": "POST",
+   "path": "/auth",
+   "request_headers": {
+    "Content-Type": "application/json"
+   },
+   "request_body": "{\"username\": \"admin\", \"password\": \"password123 \"}",
+   "status": 200,
+   "ms": 721,
+   "content_type": "application/json; charset=utf-8",
+   "response_body": "{\"reason\":\"Bad credentials\"}"
+  },
+  {
+   "id": "CH-01",
+   "note": "create booking",
+   "method": "POST",
+   "path": "/booking",
+   "request_headers": {
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+   },
+   "request_body": "{\"firstname\": \"QA\", \"lastname\": \"Candidate\", \"totalprice\": 8000, \"depositpaid\": false, \"bookingdates\": {\"checkin\": \"2031-05-10\", \"checkout\": \"2031-05-12\"}, \"additionalneeds\": \"Late arrival\"}",
+   "status": 200,
+   "ms": 750,
+   "content_type": "application/json; charset=utf-8",
+   "response_body": "{\"bookingid\":1744,\"booking\":{\"firstname\":\"QA\",\"lastname\":\"Candidate\",\"totalprice\":8000,\"depositpaid\":false,\"bookingdates\":{\"checkin\":\"2031-05-10\",\"checkout\":\"2031-05-12\"},\"additionalneeds\":\"Late arrival\"}}"
+  },
+  {
+   "id": "CH-02",
+   "note": "read back",
+   "method": "GET",
+   "path": "/booking/1744",
+   "request_headers": {
+    "Accept": "application/json"
+   },
+   "request_body": null,
+   "status": 200,
+   "ms": 675,
+   "content_type": "application/json; charset=utf-8",
+   "response_body": "{\"firstname\":\"QA\",\"lastname\":\"Candidate\",\"totalprice\":8000,\"depositpaid\":false,\"bookingdates\":{\"checkin\":\"2031-05-10\",\"checkout\":\"2031-05-12\"},\"additionalneeds\":\"Late arrival\"}"
+  },
+  {
+   "id": "CH-03",
+   "note": "full update, cookie token",
+   "method": "PUT",
+   "path": "/booking/1744",
+   "request_headers": {
+    "Cookie": "token=<TOKEN>",
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+   },
+   "request_body": "{\"firstname\": \"QA\", \"lastname\": \"Candidate\", \"totalprice\": 12000, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2031-05-10\", \"checkout\": \"2031-05-13\"}, \"additionalneeds\": \"Breakfast\"}",
+   "status": 200,
+   "ms": 705,
+   "content_type": "application/json; charset=utf-8",
+   "response_body": "{\"firstname\":\"QA\",\"lastname\":\"Candidate\",\"totalprice\":12000,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2031-05-10\",\"checkout\":\"2031-05-13\"},\"additionalneeds\":\"Breakfast\"}"
+  },
+  {
+   "id": "CH-04",
+   "note": "partial update",
+   "method": "PATCH",
+   "path": "/booking/1744",
+   "request_headers": {
+    "Cookie": "token=<TOKEN>",
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+   },
+   "request_body": "{\"additionalneeds\": \"Quiet room\"}",
+   "status": 200,
+   "ms": 677,
+   "content_type": "application/json; charset=utf-8",
+   "response_body": "{\"firstname\":\"QA\",\"lastname\":\"Candidate\",\"totalprice\":12000,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2031-05-10\",\"checkout\":\"2031-05-13\"},\"additionalneeds\":\"Quiet room\"}"
+  },
+  {
+   "id": "CH-05",
+   "note": "verify persisted update",
+   "method": "GET",
+   "path": "/booking/1744",
+   "request_headers": {
+    "Accept": "application/json"
+   },
+   "request_body": null,
+   "status": 200,
+   "ms": 657,
+   "content_type": "application/json; charset=utf-8",
+   "response_body": "{\"firstname\":\"QA\",\"lastname\":\"Candidate\",\"totalprice\":12000,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2031-05-10\",\"checkout\":\"2031-05-13\"},\"additionalneeds\":\"Quiet room\"}"
+  },
+  {
+   "id": "CH-06",
+   "note": "delete",
+   "method": "DELETE",
+   "path": "/booking/1744",
+   "request_headers": {
+    "Cookie": "token=<TOKEN>"
+   },
+   "request_body": null,
+   "status": 201,
+   "ms": 684,
+   "content_type": "text/plain; charset=utf-8",
+   "response_body": "Created"
+  },
+  {
+   "id": "CH-07",
+   "note": "confirm gone",
+   "method": "GET",
+   "path": "/booking/1744",
+   "request_headers": {
+    "Accept": "application/json"
+   },
+   "request_body": null,
+   "status": 404,
+   "ms": 990,
+   "content_type": "text/plain; charset=utf-8",
+   "response_body": "Not Found"
+  },
+  {
+   "id": "CH-08",
+   "note": "delete already-deleted booking",
+   "method": "DELETE",
+   "path": "/booking/1744",
+   "request_headers": {
+    "Cookie": "token=<TOKEN>"
+   },
+   "request_body": null,
+   "status": 405,
+   "ms": 1130,
+   "content_type": "text/plain; charset=utf-8",
+   "response_body": "Method Not Allowed"
+  },
+  {
+   "id": "PM-00",
+   "note": "disposable booking",
+   "method": "POST",
+   "path": "/booking",
+   "request_headers": {
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+   },
+   "request_body": "{\"firstname\": \"QA\", \"lastname\": \"Candidate\", \"totalprice\": 8000, \"depositpaid\": false, \"bookingdates\": {\"checkin\": \"2031-05-10\", \"checkout\": \"2031-05-12\"}, \"additionalneeds\": \"Late arrival\"}",
+   "status": 200,
+   "ms": 1234,
+   "content_type": "application/json; charset=utf-8",
+   "response_body": "{\"bookingid\":1828,\"booking\":{\"firstname\":\"QA\",\"lastname\":\"Candidate\",\"totalprice\":8000,\"depositpaid\":false,\"bookingdates\":{\"checkin\":\"2031-05-10\",\"checkout\":\"2031-05-12\"},\"additionalneeds\":\"Late arrival\"}}"
+  },
+  {
+   "id": "PM-01",
+   "note": "PUT no credentials",
+   "method": "PUT",
+   "path": "/booking/1828",
+   "request_headers": {
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+   },
+   "request_body": "{\"firstname\": \"QA\", \"lastname\": \"Candidate\", \"totalprice\": 12000, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2031-05-10\", \"checkout\": \"2031-05-13\"}, \"additionalneeds\": \"Breakfast\"}",
+   "status": 403,
+   "ms": 844,
+   "content_type": "text/plain; charset=utf-8",
+   "response_body": "Forbidden"
+  },
+  {
+   "id": "PM-02",
+   "note": "PUT invalid token",
+   "method": "PUT",
+   "path": "/booking/1828",
+   "request_headers": {
+    "Accept": "application/json",
+    "Cookie": "token=invalid",
+    "Content-Type": "application/json"
+   },
+   "request_body": "{\"firstname\": \"QA\", \"lastname\": \"Candidate\", \"totalprice\": 12000, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2031-05-10\", \"checkout\": \"2031-05-13\"}, \"additionalneeds\": \"Breakfast\"}",
+   "status": 403,
+   "ms": 999,
+   "content_type": "text/plain; charset=utf-8",
+   "response_body": "Forbidden"
+  },
+  {
+   "id": "PM-03",
+   "note": "PUT Basic auth",
+   "method": "PUT",
+   "path": "/booking/1828",
+   "request_headers": {
+    "Accept": "application/json",
+    "Authorization": "Basic <BASIC>",
+    "Content-Type": "application/json"
+   },
+   "request_body": "{\"firstname\": \"QA\", \"lastname\": \"Candidate\", \"totalprice\": 12000, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2031-05-10\", \"checkout\": \"2031-05-13\"}, \"additionalneeds\": \"Breakfast\"}",
+   "status": 200,
+   "ms": 1411,
+   "content_type": "application/json; charset=utf-8",
+   "response_body": "{\"firstname\":\"QA\",\"lastname\":\"Candidate\",\"totalprice\":12000,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2031-05-10\",\"checkout\":\"2031-05-13\"},\"additionalneeds\":\"Breakfast\"}"
+  },
+  {
+   "id": "PM-04",
+   "note": "PUT Basic wrong password",
+   "method": "PUT",
+   "path": "/booking/1828",
+   "request_headers": {
+    "Accept": "application/json",
+    "Authorization": "Basic YWRtaW46d3Jvbmc=",
+    "Content-Type": "application/json"
+   },
+   "request_body": "{\"firstname\": \"QA\", \"lastname\": \"Candidate\", \"totalprice\": 12000, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2031-05-10\", \"checkout\": \"2031-05-13\"}, \"additionalneeds\": \"Breakfast\"}",
+   "status": 403,
+   "ms": 864,
+   "content_type": "text/plain; charset=utf-8",
+   "response_body": "Forbidden"
+  },
+  {
+   "id": "PM-05",
+   "note": "PUT Bearer token (not documented)",
+   "method": "PUT",
+   "path": "/booking/1828",
+   "request_headers": {
+    "Accept": "application/json",
+    "Authorization": "Bearer <TOKEN>",
+    "Content-Type": "application/json"
+   },
+   "request_body": "{\"firstname\": \"QA\", \"lastname\": \"Candidate\", \"totalprice\": 12000, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2031-05-10\", \"checkout\": \"2031-05-13\"}, \"additionalneeds\": \"Breakfast\"}",
+   "status": 403,
+   "ms": 765,
+   "content_type": "text/plain; charset=utf-8",
+   "response_body": "Forbidden"
+  },
+  {
+   "id": "PM-06",
+   "note": "PATCH no credentials",
+   "method": "PATCH",
+   "path": "/booking/1828",
+   "request_headers": {
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+   },
+   "request_body": "{\"firstname\": \"Pat\"}",
+   "status": 403,
+   "ms": 640,
+   "content_type": "text/plain; charset=utf-8",
+   "response_body": "Forbidden"
+  },
+  {
+   "id": "PM-07",
+   "note": "DELETE no credentials",
+   "method": "DELETE",
+   "path": "/booking/1828",
+   "request_headers": {},
+   "request_body": null,
+   "status": 403,
+   "ms": 732,
+   "content_type": "text/plain; charset=utf-8",
+   "response_body": "Forbidden"
+  },
+  {
+   "id": "PM-08",
+   "note": "POST booking with token (token not required)",
+   "method": "POST",
+   "path": "/booking",
+   "request_headers": {
+    "Cookie": "token=<TOKEN>",
+    "Content-Type": "application/json"
+   },
+   "request_body": "{\"firstname\": \"QA\", \"lastname\": \"Candidate\", \"totalprice\": 8000, \"depositpaid\": false, \"bookingdates\": {\"checkin\": \"2031-05-10\", \"checkout\": \"2031-05-12\"}, \"additionalneeds\": \"Late arrival\"}",
+   "status": 418,
+   "ms": 654,
+   "content_type": "text/plain; charset=utf-8",
+   "response_body": "I'm a Teapot"
+  },
+  {
+   "id": "PM-09",
+   "note": "auth endpoint with basic header too",
+   "method": "POST",
+   "path": "/auth",
+   "request_headers": {
+    "Authorization": "Basic <BASIC>",
+    "Content-Type": "application/json"
+   },
+   "request_body": "{\"username\": \"admin\", \"password\": \"password123\"}",
+   "status": 200,
+   "ms": 649,
+   "content_type": "application/json; charset=utf-8",
+   "response_body": "{\"token\":\"<TOKEN>\"}"
+  },
+  {
+   "id": "DOC-01",
+   "note": "doc: HealthCheck 201 Created",
+   "method": "GET",
+   "path": "/ping",
+   "request_headers": {},
+   "request_body": null,
+   "status": 201,
+   "ms": 704,
+   "content_type": "text/plain; charset=utf-8",
+   "response_body": "Created"
+  },
+  {
+   "id": "DOC-02",
+   "note": "doc: Accept header optional? no Accept",
+   "method": "GET",
+   "path": "/booking/1828",
+   "request_headers": {},
+   "request_body": null,
+   "status": 418,
+   "ms": 645,
+   "content_type": "text/plain; charset=utf-8",
+   "response_body": "I'm a Teapot"
+  },
+  {
+   "id": "DOC-03",
+   "note": "doc: XML supported",
+   "method": "GET",
+   "path": "/booking/1828",
+   "request_headers": {
+    "Accept": "application/xml"
+   },
+   "request_body": null,
+   "status": 200,
+   "ms": 664,
+   "content_type": "text/html; charset=utf-8",
+   "response_body": "<?xml version='1.0'?>\n<booking>\n    <firstname>QA</firstname>\n    <lastname>Candidate</lastname>\n    <totalprice>12000</totalprice>\n    <depositpaid>true</depositpaid>\n    <bookingdates>\n        <checkin>2031-05-10</checkin>\n        <checkout>2031-05-13</checkout>\n    </bookingdates>\n    <additionalneeds>Breakfast</additionalneeds>\n</booking>"
+  },
+  {
+   "id": "DOC-04",
+   "note": "unsupported Accept",
+   "method": "GET",
+   "path": "/booking/1828",
+   "request_headers": {
+    "Accept": "text/plain"
+   },
+   "request_body": null,
+   "status": 418,
+   "ms": 658,
+   "content_type": "text/plain; charset=utf-8",
+   "response_body": "I'm a Teapot"
+  },
+  {
+   "id": "DOC-05",
+   "note": "nonexistent id",
+   "method": "GET",
+   "path": "/booking/999999999",
+   "request_headers": {},
+   "request_body": null,
+   "status": 404,
+   "ms": 642,
+   "content_type": "text/plain; charset=utf-8",
+   "response_body": "Not Found"
+  },
+  {
+   "id": "DOC-06",
+   "note": "delete nonexistent id",
+   "method": "DELETE",
+   "path": "/booking/999999999",
+   "request_headers": {
+    "Cookie": "token=<TOKEN>"
+   },
+   "request_body": null,
+   "status": 405,
+   "ms": 710,
+   "content_type": "text/plain; charset=utf-8",
+   "response_body": "Method Not Allowed"
+  },
+  {
+   "id": "DOC-07",
+   "note": "create with Accept xml",
+   "method": "POST",
+   "path": "/booking",
+   "request_headers": {
+    "Accept": "application/xml",
+    "Content-Type": "application/json"
+   },
+   "request_body": "{\"firstname\": \"QA\", \"lastname\": \"Candidate\", \"totalprice\": 8000, \"depositpaid\": false, \"bookingdates\": {\"checkin\": \"2031-05-10\", \"checkout\": \"2031-05-12\"}, \"additionalneeds\": \"Late arrival\"}",
+   "status": 200,
+   "ms": 661,
+   "content_type": "text/html; charset=utf-8",
+   "response_body": "<?xml version='1.0'?>\n<created-booking>\n    <bookingid>1996</bookingid>\n    <booking>\n        <firstname>QA</firstname>\n        <lastname>Candidate</lastname>\n        <totalprice>8000</totalprice>\n        <depositpaid>false</depositpaid>\n        <bookingdates>\n            <checkin>2031-05-10</checkin>\n            <checkout>2031-05-12</checkout>\n        </bookingdates>\n        <additionalneeds>Late arrival</additionalneeds>\n    </booking>\n</created-booking>"
+  },
+  {
+   "id": "DOC-08",
+   "note": "doc: URL-encoded body",
+   "method": "POST",
+   "path": "/booking",
+   "request_headers": {
+    "Content-Type": "application/x-www-form-urlencoded",
+    "Accept": "application/json"
+   },
+   "request_body": "firstname=Form&lastname=Url&totalprice=1&depositpaid=true&bookingdates[checkin]=2031-01-01&bookingdates[checkout]=2031-01-02",
+   "status": 200,
+   "ms": 646,
+   "content_type": "application/json; charset=utf-8",
+   "response_body": "{\"bookingid\":2002,\"booking\":{\"firstname\":\"Form\",\"lastname\":\"Url\",\"totalprice\":1,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2031-01-01\",\"checkout\":\"2031-01-02\"}}}"
+  },
+  {
+   "id": "DOC-09",
+   "note": "filter by name",
+   "method": "GET",
+   "path": "/booking?firstname=QA&lastname=Candidate",
+   "request_headers": {},
+   "request_body": null,
+   "status": 200,
+   "ms": 813,
+   "content_type": "application/json; charset=utf-8",
+   "response_body": "[{\"bookingid\":1828},{\"bookingid\":1919},{\"bookingid\":1996}]"
+  },
+  {
+   "id": "DOC-10",
+   "note": "filter by checkin",
+   "method": "GET",
+   "path": "/booking?checkin=2031-05-01",
+   "request_headers": {},
+   "request_body": null,
+   "status": 200,
+   "ms": 706,
+   "content_type": "application/json; charset=utf-8",
+   "response_body": "[{\"bookingid\":1828},{\"bookingid\":1919},{\"bookingid\":1996}]"
+  },
+  {
+   "id": "DOC-11",
+   "note": "filter invalid date",
+   "method": "GET",
+   "path": "/booking?checkin=not-a-date",
+   "request_headers": {},
+   "request_body": null,
+   "status": 500,
+   "ms": 664,
+   "content_type": "text/plain; charset=utf-8",
+   "response_body": "Internal Server Error"
+  },
+  {
+   "id": "VAL-01",
+   "note": "checkout before checkin",
+   "method": "POST",
+   "path": "/booking",
+   "request_headers": {
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+   },
+   "request_body": "{\"firstname\": \"QA\", \"lastname\": \"Candidate\", \"totalprice\": 8000, \"depositpaid\": false, \"bookingdates\": {\"checkin\": \"2031-06-12\", \"checkout\": \"2031-06-11\"}, \"additionalneeds\": \"Late arrival\"}",
+   "status": 200,
+   "ms": 661,
+   "content_type": "application/json; charset=utf-8",
+   "response_body": "{\"bookingid\":2035,\"booking\":{\"firstname\":\"QA\",\"lastname\":\"Candidate\",\"totalprice\":8000,\"depositpaid\":false,\"bookingdates\":{\"checkin\":\"2031-06-12\",\"checkout\":\"2031-06-11\"},\"additionalneeds\":\"Late arrival\"}}"
+  },
+  {
+   "id": "VAL-02",
+   "note": "zero-night stay",
+   "method": "POST",
+   "path": "/booking",
+   "request_headers": {
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+   },
+   "request_body": "{\"firstname\": \"QA\", \"lastname\": \"Candidate\", \"totalprice\": 8000, \"depositpaid\": false, \"bookingdates\": {\"checkin\": \"2031-06-11\", \"checkout\": \"2031-06-11\"}, \"additionalneeds\": \"Late arrival\"}",
+   "status": 200,
+   "ms": 641,
+   "content_type": "application/json; charset=utf-8",
+   "response_body": "{\"bookingid\":2044,\"booking\":{\"firstname\":\"QA\",\"lastname\":\"Candidate\",\"totalprice\":8000,\"depositpaid\":false,\"bookingdates\":{\"checkin\":\"2031-06-11\",\"checkout\":\"2031-06-11\"},\"additionalneeds\":\"Late arrival\"}}"
+  },
+  {
+   "id": "VAL-03",
+   "note": "negative totalprice",
+   "method": "POST",
+   "path": "/booking",
+   "request_headers": {
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+   },
+   "request_body": "{\"firstname\": \"QA\", \"lastname\": \"Candidate\", \"totalprice\": -500, \"depositpaid\": false, \"bookingdates\": {\"checkin\": \"2031-05-10\", \"checkout\": \"2031-05-12\"}, \"additionalneeds\": \"Late arrival\"}",
+   "status": 200,
+   "ms": 670,
+   "content_type": "application/json; charset=utf-8",
+   "response_body": "{\"bookingid\":2057,\"booking\":{\"firstname\":\"QA\",\"lastname\":\"Candidate\",\"totalprice\":-500,\"depositpaid\":false,\"bookingdates\":{\"checkin\":\"2031-05-10\",\"checkout\":\"2031-05-12\"},\"additionalneeds\":\"Late arrival\"}}"
+  },
+  {
+   "id": "VAL-04",
+   "note": "zero totalprice",
+   "method": "POST",
+   "path": "/booking",
+   "request_headers": {
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+   },
+   "request_body": "{\"firstname\": \"QA\", \"lastname\": \"Candidate\", \"totalprice\": 0, \"depositpaid\": false, \"bookingdates\": {\"checkin\": \"2031-05-10\", \"checkout\": \"2031-05-12\"}, \"additionalneeds\": \"Late arrival\"}",
+   "status": 200,
+   "ms": 653,
+   "content_type": "application/json; charset=utf-8",
+   "response_body": "{\"bookingid\":2069,\"booking\":{\"firstname\":\"QA\",\"lastname\":\"Candidate\",\"totalprice\":0,\"depositpaid\":false,\"bookingdates\":{\"checkin\":\"2031-05-10\",\"checkout\":\"2031-05-12\"},\"additionalneeds\":\"Late arrival\"}}"
+  },
+  {
+   "id": "VAL-05",
+   "note": "empty firstname",
+   "method": "POST",
+   "path": "/booking",
+   "request_headers": {
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+   },
+   "request_body": "{\"firstname\": \"\", \"lastname\": \"Candidate\", \"totalprice\": 8000, \"depositpaid\": false, \"bookingdates\": {\"checkin\": \"2031-05-10\", \"checkout\": \"2031-05-12\"}, \"additionalneeds\": \"Late arrival\"}",
+   "status": 200,
+   "ms": 665,
+   "content_type": "application/json; charset=utf-8",
+   "response_body": "{\"bookingid\":2082,\"booking\":{\"firstname\":\"\",\"lastname\":\"Candidate\",\"totalprice\":8000,\"depositpaid\":false,\"bookingdates\":{\"checkin\":\"2031-05-10\",\"checkout\":\"2031-05-12\"},\"additionalneeds\":\"Late arrival\"}}"
+  },
+  {
+   "id": "VAL-06",
+   "note": "missing firstname",
+   "method": "POST",
+   "path": "/booking",
+   "request_headers": {
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+   },
+   "request_body": "{\"lastname\": \"Candidate\", \"totalprice\": 8000, \"depositpaid\": false, \"bookingdates\": {\"checkin\": \"2031-05-10\", \"checkout\": \"2031-05-12\"}, \"additionalneeds\": \"Late arrival\"}",
+   "status": 500,
+   "ms": 645,
+   "content_type": "text/plain; charset=utf-8",
+   "response_body": "Internal Server Error"
+  },
+  {
+   "id": "VAL-07",
+   "note": "past dates",
+   "method": "POST",
+   "path": "/booking",
+   "request_headers": {
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+   },
+   "request_body": "{\"firstname\": \"QA\", \"lastname\": \"Candidate\", \"totalprice\": 8000, \"depositpaid\": false, \"bookingdates\": {\"checkin\": \"1999-01-01\", \"checkout\": \"1999-01-02\"}, \"additionalneeds\": \"Late arrival\"}",
+   "status": 200,
+   "ms": 651,
+   "content_type": "application/json; charset=utf-8",
+   "response_body": "{\"bookingid\":2092,\"booking\":{\"firstname\":\"QA\",\"lastname\":\"Candidate\",\"totalprice\":8000,\"depositpaid\":false,\"bookingdates\":{\"checkin\":\"1999-01-01\",\"checkout\":\"1999-01-02\"},\"additionalneeds\":\"Late arrival\"}}"
+  },
+  {
+   "id": "VAL-08",
+   "note": "impossible calendar dates",
+   "method": "POST",
+   "path": "/booking",
+   "request_headers": {
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+   },
+   "request_body": "{\"firstname\": \"QA\", \"lastname\": \"Candidate\", \"totalprice\": 8000, \"depositpaid\": false, \"bookingdates\": {\"checkin\": \"2031-02-30\", \"checkout\": \"2031-02-31\"}, \"additionalneeds\": \"Late arrival\"}",
+   "status": 200,
+   "ms": 655,
+   "content_type": "application/json; charset=utf-8",
+   "response_body": "{\"bookingid\":2099,\"booking\":{\"firstname\":\"QA\",\"lastname\":\"Candidate\",\"totalprice\":8000,\"depositpaid\":false,\"bookingdates\":{\"checkin\":\"2031-03-02\",\"checkout\":\"2031-03-03\"},\"additionalneeds\":\"Late arrival\"}}"
+  },
+  {
+   "id": "VAL-09",
+   "note": "2000-char firstname",
+   "method": "POST",
+   "path": "/booking",
+   "request_headers": {
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+   },
+   "request_body": "{\"firstname\": \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\", \"lastname\": \"Candidate\", \"totalprice\": 8000, \"depositpaid\": false, \"bookingdates\": {\"checkin\": \"2031-05-10\", \"checkout\": \"2031-05-12\"}, \"additionalneeds\": \"Late arrival\"}",
+   "status": 200,
+   "ms": 732,
+   "content_type": "application/json; charset=utf-8",
+   "response_body": "{\"bookingid\":2114,\"booking\":{\"firstname\":\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+  },
+  {
+   "id": "VAL-10",
+   "note": "special chars / unicode",
+   "method": "POST",
+   "path": "/booking",
+   "request_headers": {
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+   },
+   "request_body": "{\"firstname\": \"<script>x</script>&'\\\"\", \"lastname\": \"\\u00dcn\\u00ef\\u00a9\\u00f6d\\u00e9 \\u540d\\u524d\", \"totalprice\": 8000, \"depositpaid\": false, \"bookingdates\": {\"checkin\": \"2031-05-10\", \"checkout\": \"2031-05-12\"}, \"additionalneeds\": \"Late arrival\"}",
+   "status": 200,
+   "ms": 642,
+   "content_type": "application/json; charset=utf-8",
+   "response_body": "{\"bookingid\":2125,\"booking\":{\"firstname\":\"<script>x</script>&'\\\"\",\"lastname\":\"\u00dcn\u00ef\u00a9\u00f6d\u00e9 \u540d\u524d\",\"totalprice\":8000,\"depositpaid\":false,\"bookingdates\":{\"checkin\":\"2031-05-10\",\"checkout\":\"2031-05-12\"},\"additionalneeds\":\"Late arrival\"}}"
+  },
+  {
+   "id": "VAL-11",
+   "note": "string totalprice",
+   "method": "POST",
+   "path": "/booking",
+   "request_headers": {
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+   },
+   "request_body": "{\"firstname\": \"QA\", \"lastname\": \"Candidate\", \"totalprice\": \"abc\", \"depositpaid\": false, \"bookingdates\": {\"checkin\": \"2031-05-10\", \"checkout\": \"2031-05-12\"}, \"additionalneeds\": \"Late arrival\"}",
+   "status": 200,
+   "ms": 832,
+   "content_type": "application/json; charset=utf-8",
+   "response_body": "{\"bookingid\":2135,\"booking\":{\"firstname\":\"QA\",\"lastname\":\"Candidate\",\"totalprice\":null,\"depositpaid\":false,\"bookingdates\":{\"checkin\":\"2031-05-10\",\"checkout\":\"2031-05-12\"},\"additionalneeds\":\"Late arrival\"}}"
+  },
+  {
+   "id": "VAL-12",
+   "note": "non-boolean depositpaid",
+   "method": "POST",
+   "path": "/booking",
+   "request_headers": {
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+   },
+   "request_body": "{\"firstname\": \"QA\", \"lastname\": \"Candidate\", \"totalprice\": 8000, \"depositpaid\": \"maybe\", \"bookingdates\": {\"checkin\": \"2031-05-10\", \"checkout\": \"2031-05-12\"}, \"additionalneeds\": \"Late arrival\"}",
+   "status": 200,
+   "ms": 690,
+   "content_type": "application/json; charset=utf-8",
+   "response_body": "{\"bookingid\":2149,\"booking\":{\"firstname\":\"QA\",\"lastname\":\"Candidate\",\"totalprice\":8000,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2031-05-10\",\"checkout\":\"2031-05-12\"},\"additionalneeds\":\"Late arrival\"}}"
+  },
+  {
+   "id": "VAL-13",
+   "note": "huge totalprice",
+   "method": "POST",
+   "path": "/booking",
+   "request_headers": {
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+   },
+   "request_body": "{\"firstname\": \"QA\", \"lastname\": \"Candidate\", \"totalprice\": 99999999999999999999, \"depositpaid\": false, \"bookingdates\": {\"checkin\": \"2031-05-10\", \"checkout\": \"2031-05-12\"}, \"additionalneeds\": \"Late arrival\"}",
+   "status": 200,
+   "ms": 648,
+   "content_type": "application/json; charset=utf-8",
+   "response_body": "{\"bookingid\":2163,\"booking\":{\"firstname\":\"QA\",\"lastname\":\"Candidate\",\"totalprice\":100000000000000000000,\"depositpaid\":false,\"bookingdates\":{\"checkin\":\"2031-05-10\",\"checkout\":\"2031-05-12\"},\"additionalneeds\":\"Late arrival\"}}"
+  },
+  {
+   "id": "VAL-14",
+   "note": "unknown extra field",
+   "method": "POST",
+   "path": "/booking",
+   "request_headers": {
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+   },
+   "request_body": "{\"firstname\": \"QA\", \"lastname\": \"Candidate\", \"totalprice\": 8000, \"depositpaid\": false, \"bookingdates\": {\"checkin\": \"2031-05-10\", \"checkout\": \"2031-05-12\"}, \"additionalneeds\": \"Late arrival\", \"unexpected\": \"field\"}",
+   "status": 200,
+   "ms": 674,
+   "content_type": "application/json; charset=utf-8",
+   "response_body": "{\"bookingid\":2176,\"booking\":{\"firstname\":\"QA\",\"lastname\":\"Candidate\",\"totalprice\":8000,\"depositpaid\":false,\"bookingdates\":{\"checkin\":\"2031-05-10\",\"checkout\":\"2031-05-12\"},\"additionalneeds\":\"Late arrival\"}}"
+  },
+  {
+   "id": "VAL-15",
+   "note": "missing bookingdates",
+   "method": "POST",
+   "path": "/booking",
+   "request_headers": {
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+   },
+   "request_body": "{\"firstname\": \"QA\", \"lastname\": \"Candidate\", \"totalprice\": 8000, \"depositpaid\": false, \"additionalneeds\": \"Late arrival\"}",
+   "status": 500,
+   "ms": 723,
+   "content_type": "text/plain; charset=utf-8",
+   "response_body": "Internal Server Error"
+  },
+  {
+   "id": "CL-01",
+   "note": "cleanup disposable booking",
+   "method": "DELETE",
+   "path": "/booking/1828",
+   "request_headers": {
+    "Cookie": "token=<TOKEN>"
+   },
+   "request_body": null,
+   "status": 201,
+   "ms": 707,
+   "content_type": "text/plain; charset=utf-8",
+   "response_body": "Created"
+  }
+ ]
+}

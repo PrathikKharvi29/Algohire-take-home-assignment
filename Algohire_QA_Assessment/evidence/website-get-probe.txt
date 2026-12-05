@@ -1,0 +1,122 @@
+=== GET /api/booking?roomid=1
+HTTP/1.1 403 Forbidden
+Date: Sat, 05 Dec 2026 11:19:18 GMT
+Transfer-Encoding: chunked
+Connection: keep-alive
+Server: cloudflare
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-railway-request-id: qVzHAtHmRkaUoZyj7fhULg
+x-railway-edge: cdg1
+x-hikari-trace: cdg1.8vsn
+cf-cache-status: DYNAMIC
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=JiAAT0upTmB31pU%2FT0VKKkDn4RXemKZdDj2yh%2FtJwYuL%2BoIza8uz6c3iehbRVBxvhBaxSIhs3ANVSPxB0X9MC%2BzcD6Rpnmi9SLbwdIgAeaJ6zdAL96rlulKNSbCqPRVeTxuYhAeBqjgoEpHCHQ%3D%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+CF-RAY: a652a7b1dc399b0d-MRS
+alt-svc: h3=":443"; ma=86400
+
+=== GET /ui-api/room
+HTTP/1.1 200 OK
+Date: Sat, 05 Dec 2026 11:19:18 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Server: cloudflare
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-railway-request-id: pmQp4cWsQtiEg-Ml5nX1uw
+x-railway-edge: cdg1
+x-hikari-trace: cdg1.e9jw
+cf-cache-status: DYNAMIC
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=WCBZNlPA534zXZR%2FsMV%2F%2BvseSSK6uVrCKt%2BoLpxiuAp%2BUZpj78XMs1P9GjjIajuY%2BaGMftoZOMISOt%2B5Z%2B6naBbDzBw9jED1gx%2F3j8jiO%2F3IvqXIyEyIG5IG11wDOO9tydYg6JE6oQU9wkaUDw%3D%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+CF-RAY: a652a7b6ac1d2d04-MRS
+alt-svc: h3=":443"; ma=86400
+
+{"rooms":[{"accessible":true,"description":"Aenean porttitor mauris sit amet lacinia molestie. In posuere accumsan aliquet. Maecenas sit amet nisl massa. Interdum et malesuada fames ac ante.","features":["TV","WiFi","Safe"],"image":"/images/room1.jpg","roomName":"101","roomPrice":100,"roomid":1,"type":"Single"},{"accessible":true,"
+=== GET /ui-api/branding
+HTTP/1.1 200 OK
+Date: Sat, 05 Dec 2026 11:19:19 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Server: cloudflare
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-railway-request-id: 5RLI6MnySoug3AVLN8N_Fg
+x-railway-edge: cdg1
+x-hikari-trace: cdg1.e9jw
+cf-cache-status: DYNAMIC
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=otalT7UPKasM%2B3UdlcE%2BgpNGESvYNDlcQN3t9yERpaSc7J6cXJKPQGpGlO%2BuI6Cv4Xaa%2Fv6L12jff1HQx5dwmnY5xmaU5i7TIwxrNcDnDhivdAPvoSYCYJp%2BLQiH0QfBc8s7UA6G78C5slYNsA%3D%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+CF-RAY: a652a7bb5afd0d4b-MRS
+alt-svc: h3=":443"; ma=86400
+
+{"address":{"county":"Dilbery","line1":"Shady Meadows B&B","line2":"Shadows valley","postCode":"N1 1AA","postTown":"Newingtonfordburyshire"},"contact":{"email":"fake@fakeemail.com","name":"Shady Meadows B&B","phone":"012345678901"},"description":"Welcome to Shady Meadows, a delightful Bed & Breakfast nestled in the hills on Newingtonfordbury
+=== GET /api/branding
+HTTP/1.1 200 OK
+Date: Sat, 05 Dec 2026 11:19:20 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Server: cloudflare
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-railway-request-id: KCbjuEtjTQGWRdE1YqdHTg
+x-railway-edge: cdg1
+x-hikari-trace: cdg1.e9jw
+cf-cache-status: DYNAMIC
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=bXt7UR%2FyPR0bfR1tVyx9ryALxN1EAbmLl4cFSq%2Bbj2XdkUkveXM0d4%2BPsdjqtRlDoVHr%2Bu53f8UB93RK77gM6Wn979z0aa5BkIyyu2IcAW41g9BaoyWkpV7j6NhTW4SdzU6vSbeaJH2INDGvpw%3D%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+CF-RAY: a652a7c009fd266e-MRS
+alt-svc: h3=":443"; ma=86400
+
+{"address":{"county":"Dilbery","line1":"Shady Meadows B&B","line2":"Shadows valley","postCode":"N1 1AA","postTown":"Newingtonfordburyshire"},"contact":{"email":"fake@fakeemail.com","name":"Shady Meadows B&B","phone":"012345678901"},"description":"Welcome to Shady Meadows, a delightful Bed & Breakfast nestled in the hills on Newingtonfordburysh
+=== GET /api/room/1
+HTTP/1.1 200 OK
+Date: Sat, 05 Dec 2026 11:19:21 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Server: cloudflare
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-railway-request-id: xFXgQH5bRFubX8VKvEOTxA
+x-railway-edge: cdg1
+x-hikari-trace: cdg1.e9jw
+cf-cache-status: DYNAMIC
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=YZY2iclMGQZfVOMY65TDKbcSZD2v732kWbTbyOhz35ZhkVsVrVEm0fKZy1KihDe%2FF%2FZrwTTHNUz3r%2FtANodPrn5ASHsQ5P886Tuo9aRuwiDfMd1xe%2F8CgIW6XvrvKqCh1IB%2Bomc2rimqgDaDhQ%3D%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+CF-RAY: a652a7c418abe1f8-MRS
+alt-svc: h3=":443"; ma=86400
+
+{"accessible":true,"description":"Aenean porttitor mauris sit amet lacinia molestie. In posuere accumsan aliquet. Maecenas sit amet nisl massa. Interdum et malesuada fames ac ante.","features":["TV","WiFi","Safe"],"image":"/images/room1.jpg","roomName":"101","roomPrice":100,"roomid":1,"type":"Single"}
+=== GET /api/room/999999
+HTTP/1.1 500 Internal Server Error
+Date: Sat, 05 Dec 2026 11:19:21 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Server: cloudflare
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-railway-request-id: 7X_p6_CATBC9HFvg55So4g
+x-railway-edge: cdg1
+x-hikari-trace: cdg1.8vsn
+cf-cache-status: DYNAMIC
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=qMZpG5cA9mm0hQVt9KFZ44oz0p%2BDn7DIRK0Mjh5FlifEZG4qfwXgs2DJGR1ilndUVFsGJqyDoZoduyicCiMq5AeQvPzFWowcBo%2BmuUdCSQJ10pBkx8FN%2FCY%2B%2FVsQBs2mIhjYQZF9KYtfgVdsgg%3D%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+CF-RAY: a652a7c83dba3391-MRS
+alt-svc: h3=":443"; ma=86400
+
+{"timestamp":"2026-12-05T11:19:21.667Z","status":500,"error":"Internal Server Error","path":"/room/999999"}
+=== GET /api/booking?roomid=abc
+HTTP/1.1 403 Forbidden
+Date: Sat, 05 Dec 2026 11:19:22 GMT
+Transfer-Encoding: chunked
+Connection: keep-alive
+Server: cloudflare
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-railway-request-id: GL4TZJZoS5WByPzYALIuDA
+x-railway-edge: cdg1
+x-hikari-trace: cdg1.e9jw
+cf-cache-status: DYNAMIC
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=PEm5UdYfGlzdf0Tn7q7TCwcypsq6N84C0PENOpSHna%2BG7NpgFNxyxeNUsa8YiVVIM7Lhhu1tNK3JpQKW7BwPwF3b%2Fn0r7M1iL%2BSkh8ewIPhNBccXY7qLQh0KXO%2BoyYOsqCb9%2Fd2efH3qgReXhQ%3D%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+CF-RAY: a652a7cc68acb416-MRS
+alt-svc: h3=":443"; ma=86400
+

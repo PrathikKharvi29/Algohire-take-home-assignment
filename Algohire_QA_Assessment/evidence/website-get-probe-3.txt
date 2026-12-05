@@ -1,0 +1,16 @@
+=== GET /ui-api/room?checkin=2026-12-05&checkout=2026-12-06
+[(2, 'Double', '102'), (4, 'Single', '777')] 
+[HTTP 200 0.558058s]
+
+=== GET /ui-api/room?checkin=2026-12-24&checkout=2026-12-26
+[(2, 'Double', '102'), (3, 'Suite', '103'), (4, 'Single', '777')] 
+[HTTP 200 0.630533s]
+
+=== GET /ui-api/room?checkin=2026-12-10&checkout=2026-12-09
+[(1, 'Single', '101'), (2, 'Double', '102'), (3, 'Suite', '103'), (4, 'Single', '777')] 
+[HTTP 200 0.731499s]
+
+=== GET /ui-api/room?checkin=2031-07-10&checkout=2031-07-12
+[(1, 'Single', '101'), (2, 'Double', '102'), (3, 'Suite', '103'), (4, 'Single', '777')] 
+[HTTP 200 0.600585s]
+

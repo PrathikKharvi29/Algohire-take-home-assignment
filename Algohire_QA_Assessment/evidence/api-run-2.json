@@ -1,0 +1,227 @@
+{
+ "run_at_utc": "2026-12-05T11:16:28.968771+00:00",
+ "calls": 16,
+ "log": [
+  {
+   "id": "T-01",
+   "note": "token",
+   "method": "POST",
+   "path": "/auth",
+   "request_headers": {
+    "Content-Type": "application/json"
+   },
+   "request_body": "{\"username\": \"admin\", \"password\": \"password123\"}",
+   "status": 200,
+   "ms": 837,
+   "content_type": "application/json; charset=utf-8",
+   "response_body": "{\"token\":\"<TOKEN>\"}"
+  },
+  {
+   "id": "DX-01",
+   "note": "exact documented POST example: Content-Type only",
+   "method": "POST",
+   "path": "/booking",
+   "request_headers": {
+    "Content-Type": "application/json"
+   },
+   "request_body": "{\"firstname\": \"QA\", \"lastname\": \"Filter\", \"totalprice\": 100, \"depositpaid\": false, \"bookingdates\": {\"checkin\": \"2031-09-10\", \"checkout\": \"2031-09-12\"}, \"additionalneeds\": \"None\"}",
+   "status": 418,
+   "ms": 832,
+   "content_type": "text/plain; charset=utf-8",
+   "response_body": "I'm a Teapot"
+  },
+  {
+   "id": "DX-02",
+   "note": "text/xml request body",
+   "method": "POST",
+   "path": "/booking",
+   "request_headers": {
+    "Content-Type": "text/xml",
+    "Accept": "application/json"
+   },
+   "request_body": "<booking><firstname>QA</firstname><lastname>Xml</lastname><totalprice>50</totalprice><depositpaid>true</depositpaid><bookingdates><checkin>2031-10-01</checkin><checkout>2031-10-02</checkout></bookingdates></booking>",
+   "status": 200,
+   "ms": 791,
+   "content_type": "application/json; charset=utf-8",
+   "response_body": "{\"bookingid\":2720,\"booking\":{\"firstname\":\"QA\",\"lastname\":\"Xml\",\"totalprice\":50,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2031-10-01\",\"checkout\":\"2031-10-02\"}}}"
+  },
+  {
+   "id": "DX-03",
+   "note": "create for filter tests",
+   "method": "POST",
+   "path": "/booking",
+   "request_headers": {
+    "Content-Type": "application/json",
+    "Accept": "application/json"
+   },
+   "request_body": "{\"firstname\": \"QA\", \"lastname\": \"Filter\", \"totalprice\": 100, \"depositpaid\": false, \"bookingdates\": {\"checkin\": \"2031-09-10\", \"checkout\": \"2031-09-12\"}, \"additionalneeds\": \"None\"}",
+   "status": 200,
+   "ms": 698,
+   "content_type": "application/json; charset=utf-8",
+   "response_body": "{\"bookingid\":2731,\"booking\":{\"firstname\":\"QA\",\"lastname\":\"Filter\",\"totalprice\":100,\"depositpaid\":false,\"bookingdates\":{\"checkin\":\"2031-09-10\",\"checkout\":\"2031-09-12\"},\"additionalneeds\":\"None\"}}"
+  },
+  {
+   "id": "DX-04",
+   "note": "exact documented GET example: no headers",
+   "method": "GET",
+   "path": "/booking/2731",
+   "request_headers": {},
+   "request_body": null,
+   "status": 418,
+   "ms": 673,
+   "content_type": "text/plain; charset=utf-8",
+   "response_body": "I'm a Teapot"
+  },
+  {
+   "id": "FL",
+   "note": "filter",
+   "method": "GET",
+   "path": "/booking?firstname=QA&lastname=Filter&checkin=2031-09-09",
+   "request_headers": {},
+   "request_body": null,
+   "status": 200,
+   "ms": 654,
+   "content_type": "application/json; charset=utf-8",
+   "response_body": "[{\"bookingid\":2707},{\"bookingid\":2731}]"
+  },
+  {
+   "id": "FL",
+   "note": "filter",
+   "method": "GET",
+   "path": "/booking?firstname=QA&lastname=Filter&checkin=2031-09-11",
+   "request_headers": {},
+   "request_body": null,
+   "status": 200,
+   "ms": 743,
+   "content_type": "application/json; charset=utf-8",
+   "response_body": "[]"
+  },
+  {
+   "id": "FL",
+   "note": "filter",
+   "method": "GET",
+   "path": "/booking?firstname=QA&lastname=Filter&checkout=2031-09-13",
+   "request_headers": {},
+   "request_body": null,
+   "status": 200,
+   "ms": 709,
+   "content_type": "application/json; charset=utf-8",
+   "response_body": "[{\"bookingid\":2707},{\"bookingid\":2731}]"
+  },
+  {
+   "id": "FL",
+   "note": "filter",
+   "method": "GET",
+   "path": "/booking?firstname=QA&lastname=Filter&checkout=2031-09-11",
+   "request_headers": {},
+   "request_body": null,
+   "status": 200,
+   "ms": 661,
+   "content_type": "application/json; charset=utf-8",
+   "response_body": "[]"
+  },
+  {
+   "id": "DX-05",
+   "note": "PUT partial body",
+   "method": "PUT",
+   "path": "/booking/2731",
+   "request_headers": {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+    "Cookie": "token=<TOKEN>"
+   },
+   "request_body": "{\"firstname\": \"OnlyFirst\"}",
+   "status": 400,
+   "ms": 713,
+   "content_type": "text/plain; charset=utf-8",
+   "response_body": "Bad Request"
+  },
+  {
+   "id": "DX-06",
+   "note": "PATCH with Basic auth",
+   "method": "PATCH",
+   "path": "/booking/2731",
+   "request_headers": {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+    "Authorization": "Basic YWRtaW46cGFzc3dvcmQxMjM="
+   },
+   "request_body": "{\"lastname\": \"ViaBasic\"}",
+   "status": 200,
+   "ms": 640,
+   "content_type": "application/json; charset=utf-8",
+   "response_body": "{\"firstname\":\"QA\",\"lastname\":\"ViaBasic\",\"totalprice\":100,\"depositpaid\":false,\"bookingdates\":{\"checkin\":\"2031-09-10\",\"checkout\":\"2031-09-12\"},\"additionalneeds\":\"None\"}"
+  },
+  {
+   "id": "DX-07",
+   "note": "PATCH negative price",
+   "method": "PATCH",
+   "path": "/booking/2731",
+   "request_headers": {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+    "Cookie": "token=<TOKEN>"
+   },
+   "request_body": "{\"totalprice\": -1}",
+   "status": 200,
+   "ms": 727,
+   "content_type": "application/json; charset=utf-8",
+   "response_body": "{\"firstname\":\"QA\",\"lastname\":\"ViaBasic\",\"totalprice\":-1,\"depositpaid\":false,\"bookingdates\":{\"checkin\":\"2031-09-10\",\"checkout\":\"2031-09-12\"},\"additionalneeds\":\"None\"}"
+  },
+  {
+   "id": "DX-08",
+   "note": "read after patches",
+   "method": "GET",
+   "path": "/booking/2731",
+   "request_headers": {
+    "Accept": "application/json"
+   },
+   "request_body": null,
+   "status": 200,
+   "ms": 721,
+   "content_type": "application/json; charset=utf-8",
+   "response_body": "{\"firstname\":\"QA\",\"lastname\":\"ViaBasic\",\"totalprice\":-1,\"depositpaid\":false,\"bookingdates\":{\"checkin\":\"2031-09-10\",\"checkout\":\"2031-09-12\"},\"additionalneeds\":\"None\"}"
+  },
+  {
+   "id": "DX-09",
+   "note": "invalid token on public GET is ignored?",
+   "method": "GET",
+   "path": "/booking/2731",
+   "request_headers": {
+    "Accept": "application/json",
+    "Cookie": "token=garbage"
+   },
+   "request_body": null,
+   "status": 200,
+   "ms": 726,
+   "content_type": "application/json; charset=utf-8",
+   "response_body": "{\"firstname\":\"QA\",\"lastname\":\"ViaBasic\",\"totalprice\":-1,\"depositpaid\":false,\"bookingdates\":{\"checkin\":\"2031-09-10\",\"checkout\":\"2031-09-12\"},\"additionalneeds\":\"None\"}"
+  },
+  {
+   "id": "DX-10",
+   "note": "cleanup",
+   "method": "DELETE",
+   "path": "/booking/2731",
+   "request_headers": {
+    "Cookie": "token=<TOKEN>"
+   },
+   "request_body": null,
+   "status": 201,
+   "ms": 887,
+   "content_type": "text/plain; charset=utf-8",
+   "response_body": "Created"
+  },
+  {
+   "id": "DX-11",
+   "note": "leftover check",
+   "method": "GET",
+   "path": "/booking?firstname=QA&lastname=Filter",
+   "request_headers": {},
+   "request_body": null,
+   "status": 200,
+   "ms": 676,
+   "content_type": "application/json; charset=utf-8",
+   "response_body": "[{\"bookingid\":2707}]"
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+  "name": "Restful-booker (fill locally, never commit)",
+  "values": [
+    {
+      "key": "baseUrl_override",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "username",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "password",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "token",
+      "value": "",
+      "enabled": true
+    }
+  ]
+}
